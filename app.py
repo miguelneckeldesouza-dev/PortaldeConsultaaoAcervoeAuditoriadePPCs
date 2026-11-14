@@ -65,12 +65,12 @@ def separar_referencias(bloco):
         if inicio_autor.match(linha) and atual:
             texto_atual = " ".join(atual).strip()
             # Não separar continuação iniciada por autor em caixa alta após quebra de linha.
-            if re.search(r"ISBN\s*[:.]?\s*[\dXx-]{8,}", texto_atual, re.I) or \
+            if re.search(r"ISBN\s*[:.]?\s*[\dXx\-]{8,}", texto_atual, re.I) or \
                (re.search(r"\b(?:19|20)\d{2}\b", texto_atual) and texto_atual.rstrip().endswith(".")):
                 referencias.append(texto_atual)
                 atual = []
         atual.append(linha)
-        if re.search(r"\bISBN\s*[:.]?\s*[0-9Xx][0-9Xx\- ]{8,}", " ".join(atual), re.I):
+        if re.search(r"\bISBN\s*[:.]?\s*[0-9Xx][0-9Xx\-\ ]{8,}", " ".join(atual), re.I):
             referencias.append(" ".join(atual).strip())
             atual = []
     if atual:
@@ -223,7 +223,7 @@ def preparar_acervo(obras):
 
 def cruzar_com_acervo(ref, indice_isbn, titulos, metadados):
     """Localiza uma referência por ISBN ou similaridade de título, subtítulo e autoria."""
-    isbns = re.findall(r"\\bISBN\\s*[:.]?\\s*([0-9Xx][0-9Xx\\- ]{8,})", ref, re.I)
+    isbns = re.findall(r"\bISBN\s*[:.]?\s*([0-9Xx][0-9Xx\-\ ]{8,})", ref, re.I)
     for isbn_raw in isbns:
         isbn = normalizar_isbn(isbn_raw)
         if isbn in indice_isbn:
